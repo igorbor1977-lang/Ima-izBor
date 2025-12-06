@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8" />
+    <title>Imaš izBOR! – grupa građana za bolji Bor</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Imaš izBOR! je nezavisna grupa građana iz Bora koja se zalaže za čistiji, pravedniji i uređeniji grad. Pridruži se i učestvuj u promenama na lokalnim izborima.">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #222;
+            background-color: #f5f5f5;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        header {
+            background-color: #0b4d2a; /* tamno zelena */
+            color: #fff;
+            padding: 10px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        nav li {
+            font-size: 0.95rem;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        /* HERO */
+        .hero {
+            background: linear-gradient(135deg, #0b4d2a, #c9a33b); /* zelena + zlatna */
+            color: #fff;
+            padding: 60px 0 70px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        .hero h2 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            font-weight: normal;
+        }
+
+        .hero p {
+            max-width: 700px;
+            margin: 0 auto 25px auto;
+            font-size: 1.05rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 0.95rem;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background-color: #fff;
+            color: #0b4d2a;
+        }
+
+        .btn-secondary {
+            border: 2px solid #fff;
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background-color: #f1f1f1;
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(255,255,255,0.15);
+        }
+
+        /* SECTIONS */
+        section {
+            padding: 40px 0;
+            background-color: #f5f5f5;
+        }
+
+        section:nth-of-type(even) {
+            background-color: #ffffff;
+        }
+
+        section h2 {
+            font-size: 1.7rem;
+            margin-bottom: 20px;
+            color: #0b4d2a;
+        }
+
+        section p {
+            margin-bottom: 15px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background-color: #fff;
+            border-radius: 6px;
+            padding: 20px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+            font-size: 1.15rem;
+            color: #0b4d2a;
+        }
+
+        .priorities-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .team-card h3 {
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+
+        .team-role {
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            color: #555;
+        }
+
+        .cta-box {
+            text-align: center;
+        }
+
+        .cta-box p {
+            max-width: 600px;
+            margin: 0 auto 20px auto;
+        }
+
+        .bullet-list {
+            list-style: disc;
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        /* NEWS */
+        .news-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .news-item h3 {
+            margin-bottom: 8px;
+        }
+
+        .news-date {
+            font-size: 0.85rem;
+            color: #777;
+            margin-bottom: 5px;
+        }
+
+        /* CONTACT */
+        .contact-info p {
+            margin-bottom: 8px;
+        }
+
+        .social-links a {
+            margin-right: 10px;
+            font-size: 0.95rem;
+        }
+
+        footer {
+            background-color: #0b4d2a;
+            color: #fff;
+            padding: 20px 0;
+            font-size: 0.9rem;
+            margin-top: 20px;
+        }
+
+        footer .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            .hero h2 {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container topbar">
+        <div class="logo">
+            Imaš izBOR! – GG Bor
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#pocetna">Početna</a></li>
+                <li><a href="#o-nama">O nama</a></li>
+                <li><a href="#program">Program</a></li>
+                <li><a href="#tim">Naš tim</a></li>
+                <li><a href="#ukljuci-se">Uključi se</a></li>
+                <li><a href="#kontakt">Kontakt</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<!-- HERO -->
+<section id="pocetna" class="hero">
+    <div class="container">
+        <h1>Imaš izBOR! – Građani za bolji Bor</h1>
+        <h2>Mi smo grupa građana, ne partija. Želimo čistiji, pravedniji i uređeniji Bor, u kome se čuje glas običnih ljudi.</h2>
+        <p>
+            Umesto praznih obećanja, nudimo konkretne predloge i spremnost da saslušamo svakog građanina.
+            Verujemo da Bor može bolje – i da promena počinje od nas.
+        </p>
+        <div class="hero-buttons">
+            <a href="#program" class="btn btn-primary">UPOZNAJ NAŠ PROGRAM</a>
+            <a href="#ukljuci-se" class="btn btn-secondary">PRIDRUŽI NAM SE</a>
+        </div>
+    </div>
+</section>
+
+<!-- O NAMA -->
+<section id="o-nama">
+    <div class="container">
+        <h2>Ko smo mi?</h2>
+        <p>
+            „Imaš izBOR!“ je grupa građana iz Bora koji su odlučili da se ne žale samo u kafani i na internetu,
+            već da preuzmu odgovornost. Nismo profesionalni političari, nemamo stranačke centrale – naš jedini oslonac
+            su ljudi koji ovde žive.
+        </p>
+        <p>
+            Naš cilj je poštenije, transparentnije i odgovornije upravljanje gradom, gde se odluke donose u javnom interesu,
+            a ne iza zatvorenih vrata. Želimo grad u kome se novac troši jasno, a planovi se prave u dogovoru sa građanima.
+        </p>
+
+        <div class="grid-2" style="margin-top:20px;">
+            <div class="card">
+                <h3>Zašto smo drugačiji?</h3>
+                <ul class="bullet-list">
+                    <li><strong>Građani, ne partije</strong> – slušamo komšije, a ne partijske naloge.</li>
+                    <li><strong>Potpuna transparentnost</strong> – svaki dinar iz budžeta mora biti javan.</li>
+                    <li><strong>Direktan kontakt</strong> – tribine, ankete, otvorena vrata za sve.</li>
+                    <li><strong>Lokalna rešenja</strong> – bavimo se realnim problemima Bora i naselja.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>Naša vizija Bora</h3>
+                <p>
+                    Vidimo Bor kao grad u kome su ulice čiste, vazduh zdraviji, mladi imaju razlog da ostanu,
+                    a stariji zasluženo poštovanje i podršku. Grad koji se razvija, ali ne na štetu svojih građana
+                    i prirode.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PROGRAM / PRIORITETI -->
+<section id="program">
+    <div class="container">
+        <h2>Naš plan za Bor</h2>
+        <p>
+            Umesto stotinu opštih obećanja, biramo nekoliko jasnih prioriteta za koje ćemo se boriti u skupštini grada.
+        </p>
+
+        <div class="priorities-list" style="margin-top:20px;">
+            <div class="card">
+                <h3>1. Čist i uređen grad</h3>
+                <p>
+                    Uklanjanje divljih deponija, više kanti za smeće, bolja organizacija komunalnih službi.
+                    Neuređenost ne sme biti novo „normalno“.
+                </p>
+            </div>
+            <div class="card">
+                <h3>2. Lokalna privreda i mali biznis</h3>
+                <p>
+                    Podrška malim preduzetnicima, zanatlijama, poljoprivrednicima i lokalnim radnjama.
+                    Bor mora da bude grad u kome se isplati raditi i ulagati.
+                </p>
+            </div>
+            <div class="card">
+                <h3>3. Sigurne ulice i naselja</h3>
+                <p>
+                    Bolje ulično osvetljenje, sređeni trotoari, bezbedni pešački prelazi i igrališta.
+                    Bezbednost dece i svih građana je prioritet.
+                </p>
+            </div>
+            <div class="card">
+                <h3>4. Mladi i porodice u fokusu</h3>
+                <p>
+                    Više sadržaja za mlade – sport, kultura, edukacija. Programi podrške mladim parovima
+                    i porodicama koje žele da život grade u Boru.
+                </p>
+            </div>
+            <div class="card">
+                <h3>5. Briga o starijima i ugroženima</h3>
+                <p>
+                    Bolja dostupnost zdravstvene zaštite, socijalne usluge za najugroženije, pomoć
+                    osobama sa invaliditetom i starijim sugrađanima.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TIM -->
+<section id="tim">
+    <div class="container">
+        <h2>Ljudi iza „Imaš izBOR!“</h2>
+        <p>
+            Naš tim čine komšije koje srećeš svakog dana – nastavnici, lekari, radnici, studenti, penzioneri.
+            Ljudi koji su umorni od praznih obećanja i žele da grad konačno radi za svoje građane.
+        </p>
+
+        <div class="team-grid" style="margin-top:20px;">
+            <div class="card team-card">
+                <h3>Ime Prezime</h3>
+                <div class="team-role">Nosilac liste</div>
+                <p>
+                    Rođena u Boru, ekonomista sa 15 godina iskustva u privredi. Zalaže se za odgovorno
+                    upravljanje budžetom i razvoj lokalne ekonomije.
+                </p>
+            </div>
+            <div class="card team-card">
+                <h3>Ime Prezime</h3>
+                <div class="team-role">Kandidat za odbornika</div>
+                <p>
+                    Profesor u srednjoj školi, bori se za bolje uslove za učenike, nastavnike i razvoj
+                    obrazovanja u Boru.
+                </p>
+            </div>
+            <div class="card team-card">
+                <h3>Ime Prezime</h3>
+                <div class="team-role">Kandidat za odbornika</div>
+                <p>
+                    Aktivista u oblasti zaštite životne sredine. Fokusiran na čistiji vazduh, zaštitu
+                    prirode i odgovorno upravljanje rudarskim nasleđem.
+                </p>
+            </div>
+            <div class="card team-card">
+                <h3>Ime Prezime</h3>
+                <div class="team-role">Kandidatkinja za odbornika</div>
+                <p>
+                    Zdravstveni radnik, zalaže se za dostupnije zdravstvene usluge i bolji položaj
+                    zdravstvenih radnika i pacijenata.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- UKLJUCI SE -->
+<section id="ukljuci-se">
+    <div class="container">
+        <h2>Ti imaš izBOR – uključi se</h2>
+        <div class="cta-box">
+            <p>
+                Promena ne dolazi sama od sebe. Potrebni su nam ljudi koji su spremni da odvoje malo vremena
+                za svoj grad. Ako veruješ da Bor može bolje – pridruži se.
+            </p>
+            <ul class="bullet-list" style="text-align:left; display:inline-block; margin-top:10px; margin-bottom:20px;">
+                <li>širenje informacija u komšiluku</li>
+                <li>volontiranje u kampanji</li>
+                <li>deljenje predloga i ideja</li>
+                <li>kontrola izbora i biračkih mesta</li>
+            </ul>
+
+            <!-- Ovo može da se pretvori u pravu formu kad budeš imao backend -->
+            <a href="#kontakt" class="btn btn-primary">ŽELIM DA SE PRIDRUŽIM</a>
+        </div>
+    </div>
+</section>
+
+<!-- VESTI -->
+<section id="vesti">
+    <div class="container">
+        <h2>Aktuelno</h2>
+        <div class="news-list" style="margin-top:20px;">
+            <div class="card news-item">
+                <h3>Tribina u naselju X</h3>
+                <div class="news-date">Datum: 15. mart 2025.</div>
+                <p>
+                    Organizujemo otvorenu tribinu sa građanima naselja X. Dođite da razgovaramo o komunalnim
+                    problemima, saobraćaju i predlozima za uređenje.
+                </p>
+                <a href="#">Pročitaj više…</a>
+            </div>
+            <div class="card news-item">
+                <h3>Potpisivanje podrške listi „Imaš izBOR!“</h3>
+                <div class="news-date">Datum: 10. mart 2025.</div>
+                <p>
+                    Pozivamo sve građane koji žele da podrže naš izlazak na izbore da dođu na štand na glavnom trgu
+                    i daju svoj potpis.
+                </p>
+                <a href="#">Pročitaj više…</a>
+            </div>
+            <div class="card news-item">
+                <h3>Predlog rešenja za saobraćaj u centru</h3>
+                <div class="news-date">Datum: 5. mart 2025.</div>
+                <p>
+                    Predstavili smo konkretan predlog za rasterećenje saobraćaja u centru Bora, sa fokusom na
+                    bezbednost pešaka i bolju protočnost.
+                </p>
+                <a href="#">Pročitaj više…</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- KONTAKT -->
+<section id="kontakt">
+    <div class="container">
+        <h2>Kontakt</h2>
+        <div class="grid-2">
+            <div class="contact-info">
+                <p><strong>Email:</strong> info@imasizbor.rs</p>
+                <p><strong>Telefon:</strong> +381 XX XXX XX XX</p>
+                <p><strong>Grad:</strong> Bor</p>
+                <p>
+                    Piši nam, predloži ideju, prijavi problem u svom naselju ili se prijavi za volontiranje.
+                    Svaki glas i svaki predlog nam je važan.
+                </p>
+
+                <div class="social-links" style="margin-top:10px;">
+                    <strong>Prati nas:</strong><br>
+                    <a href="#">Facebook</a> |
+                    <a href="#">Instagram</a> |
+                    <a href="#">YouTube</a>
+                </div>
+            </div>
+
+            <div>
+                <!-- Prosta HTML forma bez backend logike -->
+                <form>
+                    <div style="margin-bottom:10px;">
+                        <label for="name">Ime i prezime:</label><br />
+                        <input type="text" id="name" name="name" style="width:100%; padding:8px;" />
+                    </div>
+                    <div style="margin-bottom:10px;">
+                        <label for="email">Email:</label><br />
+                        <input type="email" id="email" name="email" style="width:100%; padding:8px;" />
+                    </div>
+                    <div style="margin-bottom:10px;">
+                        <label for="phone">Telefon (opciono):</label><br />
+                        <input type="text" id="phone" name="phone" style="width:100%; padding:8px;" />
+                    </div>
+                    <div style="margin-bottom:10px;">
+                        <label for="message">Poruka / Kako želiš da pomogneš:</label><br />
+                        <textarea id="message" name="message" rows="4" style="width:100%; padding:8px;"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Pošalji</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <div>
+            © <span id="year"></span> Imaš izBOR! – grupa građana Bor. Sva prava zadržana.
+        </div>
+        <div>
+            Tvoj grad, tvoja odluka – imaš izBOR!
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Postavlja trenutnu godinu u footer-u
+    document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
